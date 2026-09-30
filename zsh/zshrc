@@ -35,7 +35,6 @@ alias gg='git grep'
 alias gf='git fetch'
 alias gb='git branch'
 alias gsw='git switch'
-alias gch='git checkout'
 
 # zsh-syntax-highlighting package
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
