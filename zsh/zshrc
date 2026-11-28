@@ -21,7 +21,6 @@ PROMPT='%F{red}%(?..[%?] )%f%F{cyan}%n@%M:%~%f $ '
 
 # aliases
 alias ls='ls --color=auto'
-alias vi='nvim'
 alias t='tmux'
 # git
 alias gs='git status'
@@ -42,4 +41,4 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # EDITOR
-export EDITOR='nvim'
+export EDITOR='vim'

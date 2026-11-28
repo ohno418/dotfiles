@@ -3,7 +3,7 @@ source ~/.mutt/secrets
 #--- Basics ---
 set realname = "Yutaro Ohno"
 set from = "yutaro.ono.418@gmail.com"
-set editor = nvim
+set editor = vim
 set charset = UTF-8
 
 set edit_headers = yes

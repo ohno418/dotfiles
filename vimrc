@@ -1,0 +1,146 @@
+augroup vimrc
+  autocmd!
+augroup END
+
+" OPTIONS "
+set encoding=utf-8
+scriptencoding utf-8
+" appearance
+set termguicolors
+set number
+set relativenumber
+set cursorline
+set colorcolumn=80
+set visualbell
+set list
+set listchars=tab:>\ ,trail:-,extends:>,precedes:<
+set fillchars+=vert:│
+" Cursor shape: bar in insert mode, block otherwise.
+let &t_SI = "\<Esc>[6 q"
+let &t_EI = "\<Esc>[2 q"
+" softwrap
+set nowrap
+set breakindent
+set display=lastline
+" tab, indent
+set expandtab
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set smarttab
+set autoindent
+set smartindent
+" editing
+set backspace=indent,eol,start
+" Disable mouse.
+set mouse=
+" searching
+set hlsearch
+set incsearch
+set ignorecase
+set smartcase
+" file handling
+set hidden
+set confirm
+set noswapfile
+" command line
+set history=200
+set wildmenu
+" completion
+set completeopt=menu,menuone,noselect,popup,fuzzy
+set pumborder=round
+
+" KEYMAPPINGS "
+let g:mapleader = ' '
+inoremap jj <Esc>
+nnoremap <Esc><Esc> <cmd>nohlsearch<CR><Esc>
+nnoremap <Leader>r <cmd>edit %<CR>  " Reload current buffer.
+" tabs
+nnoremap <Leader>t <cmd>tabnew<CR>
+nnoremap <C-n> <cmd>tabnext<CR>
+nnoremap <C-p> <cmd>tabprev<CR>
+" Move window.
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+nnoremap <C-h> <C-w>h
+" Resize window.
+nnoremap = <cmd>vertical resize +5<CR>
+nnoremap - <cmd>vertical resize -5<CR>
+" Toggle relativenumber.
+nnoremap <Leader>n <cmd>set relativenumber!<CR>
+" Toggle soft wrap.
+nnoremap <Leader>w <cmd>set wrap!<CR>
+
+" PLUGINS "
+" Bootstrap vim-plug plugin manager.
+" (ref: https://github.com/junegunn/vim-plug/wiki/tips)
+let s:plug_path = split(&runtimepath, ',')[0] . '/autoload/plug.vim'
+if empty(glob(s:plug_path))
+  silent execute '!curl -fLo ' . s:plug_path . ' --create-dirs '
+        \ . 'https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd vimrc VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+call plug#begin()
+Plug 'bluz71/vim-moonfly-colors', { 'as': 'moonfly' }
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
+Plug 'yegappan/lsp'
+call plug#end()
+" plug#end() also runs `filetype plugin indent on` and `syntax enable`.
+
+" Colorscheme
+let g:moonflyWinSeparator = 2
+" silent!: the colorscheme is not installed yet on the very first startup.
+silent! colorscheme moonfly
+highlight VertSplit cterm=none  " Thin window separator.
+highlight SpecialKey guifg=#323437  " Dim listchars.
+
+" Fuzzy finder
+nnoremap <Leader>f <cmd>GFiles<CR>
+nnoremap <Leader>F <cmd>Files<CR>
+nnoremap <Leader>l <cmd>Buffers<CR>
+
+" LSP
+" TODO: Refine LSP config.
+let s:lsp_options = #{
+      \   autoComplete: v:false,
+      \   omniComplete: v:true,
+      \ }
+
+" Tailwind
+let s:tailwind_markers = [
+      \   'tailwind.config.js', 'tailwind.config.ts', 'app/assets/tailwind/',
+      \ ]
+let s:lsp_servers = [#{
+      \   name: 'tailwindcss',
+      \   filetype: ['html', 'css', 'scss', 'eruby', 'javascript', 'typescript'],
+      \   path: 'tailwindcss-language-server',
+      \   args: ['--stdio'],
+      \   rootSearch: s:tailwind_markers,
+      \   runIfSearch: s:tailwind_markers,
+      \   workspaceConfig: #{
+      \     tailwindCSS: #{
+      \       includeLanguages: #{ eruby: 'erb' },
+      \     },
+      \   },
+      \ }]
+
+function! s:lsp_setup() abort
+  call LspOptionsSet(s:lsp_options)
+  call LspAddServer(s:lsp_servers)
+endfunction
+autocmd vimrc User LspSetup call s:lsp_setup()
+
+nnoremap <Leader>d <cmd>LspDiag show<CR>
+nnoremap ]d <cmd>LspDiag next<CR>
+nnoremap [d <cmd>LspDiag prev<CR>
+
+" File explorer (netrw)
+nnoremap <Leader>e <cmd>Explore<CR>
+let g:netrw_banner = 0  " disable annoying banner
+
+" indent line
+autocmd vimrc FileType * let &l:listchars = &g:listchars
+      \ . ',leadmultispace:▏' . repeat(' ', shiftwidth() - 1)

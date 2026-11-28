@@ -14,9 +14,9 @@ ln -sf $(pwd)/gitconfig ~/.config/git/config
 mkdir -p ~/.config/tmux
 ln -sf $(pwd)/tmux.conf ~/.config/tmux/tmux.conf
 
-# nvim
-mkdir -p ~/.config/nvim
-ln -sf $(pwd)/nvim_init.lua ~/.config/nvim/init.lua
+# vim
+mkdir -p ~/.config/vim
+ln -sf $(pwd)/vimrc ~/.config/vim/vimrc
 
 # river
 mkdir -p ~/.config/river ~/.config/yambar

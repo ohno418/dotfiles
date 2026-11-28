@@ -2,7 +2,7 @@
 	name = Yutaro Ohno
 	email = yutaro.ono.418@gmail.com
 [core]
-	editor = nvim
+	editor = vim
 [alias]
 	s = status
 	d = diff
