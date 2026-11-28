@@ -109,7 +109,6 @@ let s:lsp_options = #{
       \   omniComplete: v:true,
       \ }
 
-" Tailwind
 let s:tailwind_markers = [
       \   'tailwind.config.js', 'tailwind.config.ts', 'app/assets/tailwind/',
       \ ]
