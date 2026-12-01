@@ -19,7 +19,6 @@ set listchars=tab:>\ ,trail:-,extends:>,precedes:<
 " indent line
 autocmd vimrc FileType * let &l:listchars = &g:listchars
       \ . ',leadmultispace:▏' . repeat(' ', shiftwidth() - 1)
-set fillchars+=vert:│
 " Cursor shape: bar in insert mode, block otherwise.
 let &t_SI = "\<Esc>[6 q"
 let &t_EI = "\<Esc>[2 q"
