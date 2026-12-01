@@ -118,7 +118,7 @@ function! s:lsp_setup() abort
         \   },
         \   #{
         \     name: 'tailwindcss',
-        \     filetype: ['html', 'css', 'scss', 'eruby', 'javascript', 'typescript'],
+        \     filetype: ['html', 'css', 'scss', 'javascript', 'typescript', 'eruby'],
         \     path: 'tailwindcss-language-server',
         \     args: ['--stdio'],
         \     rootSearch: ['tailwind.config.js', 'tailwind.config.ts', 'package.json'],
