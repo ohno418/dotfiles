@@ -103,38 +103,37 @@ nnoremap <Leader>F <cmd>Files<CR>
 nnoremap <Leader>l <cmd>Buffers<CR>
 
 " LSP
-" TODO: Refine LSP config.
-let s:lsp_options = #{
-      \   autoComplete: v:false,
-      \   omniComplete: v:true,
-      \ }
-
-let s:tailwind_markers = [
-      \   'tailwind.config.js', 'tailwind.config.ts', 'app/assets/tailwind/',
-      \ ]
-let s:lsp_servers = [#{
-      \   name: 'tailwindcss',
-      \   filetype: ['html', 'css', 'scss', 'eruby', 'javascript', 'typescript'],
-      \   path: 'tailwindcss-language-server',
-      \   args: ['--stdio'],
-      \   rootSearch: s:tailwind_markers,
-      \   runIfSearch: s:tailwind_markers,
-      \   workspaceConfig: #{
-      \     tailwindCSS: #{
-      \       includeLanguages: #{ eruby: 'erb' },
-      \     },
-      \   },
-      \ }]
-
 function! s:lsp_setup() abort
-  call LspOptionsSet(s:lsp_options)
-  call LspAddServer(s:lsp_servers)
+  call LspOptionsSet(#{
+        \   autoComplete: v:false,
+        \   omniComplete: v:true,
+        \   popupBorderHover: v:true,
+        \ })
+  call LspAddServer([#{
+        \   name: 'tailwindcss',
+        \   filetype: ['html', 'css', 'scss', 'eruby', 'javascript', 'typescript'],
+        \   path: 'tailwindcss-language-server',
+        \   args: ['--stdio'],
+        \   rootSearch: ['tailwind.config.js', 'tailwind.config.ts', 'package.json'],
+        \   runIfSearch: ['tailwind.config.js', 'tailwind.config.ts', 'app/assets/tailwind/'],
+        \   workspaceConfig: #{
+        \     tailwindCSS: #{
+        \       includeLanguages: #{ eruby: 'erb' },
+        \     },
+        \   },
+        \ }])
 endfunction
 autocmd vimrc User LspSetup call s:lsp_setup()
 
-nnoremap <Leader>d <cmd>LspDiag show<CR>
-nnoremap ]d <cmd>LspDiag next<CR>
-nnoremap [d <cmd>LspDiag prev<CR>
+" Buffer-local mappings, defined only where a language server is attached.
+function! s:lsp_on_attach() abort
+  nnoremap <buffer> <Leader>d <cmd>LspDiag show<CR>
+  nnoremap <buffer> ]d <cmd>LspDiag next<CR>
+  nnoremap <buffer> [d <cmd>LspDiag prev<CR>
+  nnoremap <buffer> K <cmd>LspHover<CR>
+  nnoremap <buffer> gd <cmd>LspGotoDefinition<CR>
+endfunction
+autocmd vimrc User LspAttached call s:lsp_on_attach()
 
 " File explorer (netrw)
 nnoremap <Leader>e <cmd>Explore<CR>
