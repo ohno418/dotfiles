@@ -109,19 +109,27 @@ function! s:lsp_setup() abort
         \   omniComplete: v:true,
         \   popupBorderHover: v:true,
         \ })
-  call LspAddServer([#{
-        \   name: 'tailwindcss',
-        \   filetype: ['html', 'css', 'scss', 'eruby', 'javascript', 'typescript'],
-        \   path: 'tailwindcss-language-server',
-        \   args: ['--stdio'],
-        \   rootSearch: ['tailwind.config.js', 'tailwind.config.ts', 'package.json'],
-        \   runIfSearch: ['tailwind.config.js', 'tailwind.config.ts', 'app/assets/tailwind/'],
-        \   workspaceConfig: #{
-        \     tailwindCSS: #{
-        \       includeLanguages: #{ eruby: 'erb' },
+  call LspAddServer([
+        \   #{
+        \     name: 'clangd',
+        \     filetype: ['c', 'cpp'],
+        \     path: 'clangd',
+        \     args: ['--background-index'],
+        \   },
+        \   #{
+        \     name: 'tailwindcss',
+        \     filetype: ['html', 'css', 'scss', 'eruby', 'javascript', 'typescript'],
+        \     path: 'tailwindcss-language-server',
+        \     args: ['--stdio'],
+        \     rootSearch: ['tailwind.config.js', 'tailwind.config.ts', 'package.json'],
+        \     runIfSearch: ['tailwind.config.js', 'tailwind.config.ts', 'app/assets/tailwind/'],
+        \     workspaceConfig: #{
+        \       tailwindCSS: #{
+        \         includeLanguages: #{ eruby: 'erb' },
+        \       },
         \     },
         \   },
-        \ }])
+        \ ])
 endfunction
 autocmd vimrc User LspSetup call s:lsp_setup()
 
