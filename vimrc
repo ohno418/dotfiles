@@ -146,6 +146,8 @@ autocmd vimrc User LspAttached call s:lsp_on_attach()
 " File explorer (netrw)
 nnoremap <Leader>e <cmd>Explore<CR>
 let g:netrw_banner = 0  " disable annoying banner
+let g:netrw_list_hide = '\(^\|\s\s\)\zs\.\S\+'
+let g:netrw_hide = 1
 
 " indent line
 autocmd vimrc FileType * let &l:listchars = &g:listchars
