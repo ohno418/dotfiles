@@ -3,6 +3,8 @@ augroup vimrc
 augroup END
 
 " OPTIONS "
+syntax enable
+filetype plugin indent on
 set encoding=utf-8
 scriptencoding utf-8
 " appearance
@@ -14,6 +16,9 @@ set colorcolumn=80
 set visualbell
 set list
 set listchars=tab:>\ ,trail:-,extends:>,precedes:<
+" indent line
+autocmd vimrc FileType * let &l:listchars = &g:listchars
+      \ . ',leadmultispace:▏' . repeat(' ', shiftwidth() - 1)
 set fillchars+=vert:│
 " Cursor shape: bar in insert mode, block otherwise.
 let &t_SI = "\<Esc>[6 q"
@@ -88,7 +93,6 @@ Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
 Plug 'yegappan/lsp'
 call plug#end()
-" plug#end() also runs `filetype plugin indent on` and `syntax enable`.
 
 " Colorscheme
 let g:moonflyWinSeparator = 2
@@ -148,7 +152,3 @@ nnoremap <Leader>e <cmd>Explore<CR>
 let g:netrw_banner = 0  " disable annoying banner
 let g:netrw_list_hide = '\(^\|\s\s\)\zs\.\S\+'
 let g:netrw_hide = 1
-
-" indent line
-autocmd vimrc FileType * let &l:listchars = &g:listchars
-      \ . ',leadmultispace:▏' . repeat(' ', shiftwidth() - 1)
