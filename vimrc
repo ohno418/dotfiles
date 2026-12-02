@@ -90,19 +90,16 @@ if executable('wl-copy')
   }
 
   # Copy the current file path (relative to cwd) to the system clipboard.
-  def CopyPath()
-    system('wl-copy', expand('%:.'))
-  enddef
-  nnoremap <Leader>c <ScriptCmd>CopyPath()<CR>
+  nnoremap <Leader>c <ScriptCmd>system('wl-copy', expand('%:.'))<CR>
 endif
 
 # PLUGINS
 # Bootstrap vim-plug plugin manager.
 # (ref: https://github.com/junegunn/vim-plug/wiki/tips)
-var plug_path = split(&runtimepath, ',')[0] .. '/autoload/plug.vim'
-if empty(glob(plug_path))
-  silent execute '!curl -fLo ' .. plug_path .. ' --create-dirs '
-        .. 'https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+const plug_path = $'{split(&runtimepath, ',')[0]}/autoload/plug.vim'
+const plug_url = 'https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+if !filereadable(plug_path)
+  silent execute $'!curl -fLo {plug_path} --create-dirs {plug_url}'
   autocmd vimrc VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
