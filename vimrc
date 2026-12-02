@@ -30,6 +30,7 @@ set expandtab
 set tabstop=4
 set shiftwidth=4
 set softtabstop=4
+autocmd vimrc FileType vim setlocal tabstop=2 shiftwidth=2 softtabstop=2
 # indent line
 autocmd vimrc FileType * {
   var spaces = repeat(' ', shiftwidth() - 1)
