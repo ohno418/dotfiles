@@ -108,6 +108,7 @@ plug#begin()
 Plug 'bluz71/vim-moonfly-colors', { 'as': 'moonfly' }
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
+Plug 'mhinz/vim-signify'
 Plug 'yegappan/lsp'
 plug#end()
 
