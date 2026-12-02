@@ -76,6 +76,18 @@ nnoremap <Leader>n <cmd>set relativenumber!<CR>
 " Toggle soft wrap.
 nnoremap <Leader>w <cmd>set wrap!<CR>
 
+if executable('wl-copy')
+  " Copy yanked text to the system clipboard.
+  autocmd vimrc TextYankPost * if v:event.operator ==# 'y'
+        \ | call system('wl-copy', getreg('"')) | endif
+
+  " Copy the current file path (relative to cwd) to the system clipboard.
+  function! s:copy_path() abort
+    call system('wl-copy', expand('%:.'))
+  endfunction
+  nnoremap <Leader>c <cmd>call <SID>copy_path()<CR>
+endif
+
 " PLUGINS "
 " Bootstrap vim-plug plugin manager.
 " (ref: https://github.com/junegunn/vim-plug/wiki/tips)
