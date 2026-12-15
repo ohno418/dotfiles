@@ -40,7 +40,7 @@ set smarttab
 set autoindent
 set smartindent
 # editing
-set backspace=indent,eol,start
+set autoread
 # Disable mouse.
 set mouse=
 # searching
